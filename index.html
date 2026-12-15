@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best City Public Library (Auth0 demo)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@auth0/auth0-spa-js@2.31.0/dist/auth0-spa-js.production.js"></script>
+  <script src="config.js" onerror="console.warn('config.js not found: copy config.example.js to config.js')"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="utility">
+    <span>Demo site · fictional library</span>
+    <span id="auth-area"><button id="login" class="btn">Log in</button></span>
+  </div>
+
+  <header class="masthead">
+    <a href="#/" class="brand"><span class="mark">B</span> Best City<br>Public Library</a>
+    <nav>
+      <a href="#/" class="current">Events</a>
+      <a href="#/my-books" class="protected">My Borrowed Books 🔒</a>
+    </nav>
+  </header>
+
+  <div id="config-warning" class="warning" hidden>
+    Add your Auth0 <b>domain</b> and <b>client ID</b> to <code>config.js</code> to enable login (copy it from <code>config.example.js</code>).
+  </div>
+
+  <main id="view-home">
+    <section class="hero">
+      <img src="images/hero-reading-together.jpg" alt="Two library visitors reading a book together in a reading room">
+      <div class="hero-text">
+        <p class="eyebrow">This week at the library</p>
+        <h1>Something on every day</h1>
+        <p class="lede">Author talks, story time, research help and book clubs. Free with your library card.</p>
+        <p class="hero-actions">
+          <a class="btn" href="#events">Browse events</a>
+          <a class="btn ghost light" href="#/my-books">My Borrowed Books 🔒</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="band" id="events">
+      <h2>Upcoming events</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="images/event-author-talk.jpg" alt="Antique hardback book spines on a shelf">
+          <p class="when">Thu, Dec 18 · 7:00 pm</p>
+          <h3>Author talk: Writing mysteries</h3>
+          <p>A working novelist on plotting, red herrings and the long middle.</p>
+        </article>
+        <article class="card">
+          <img src="images/event-story-time.jpg" alt="A young child reading a picture book at a table">
+          <p class="when">Sat, Dec 20 · 10:30 am</p>
+          <h3>Family story time</h3>
+          <p>Picture books, songs and a craft table. Ages 2 to 6, no booking needed.</p>
+        </article>
+        <article class="card">
+          <img src="images/event-research.jpg" alt="Readers at long desks in a large library reading room">
+          <p class="when">Tue, Jan 6 · 6:00 pm</p>
+          <h3>Intro to research databases</h3>
+          <p>Get more out of the journals, archives and newspapers in your card.</p>
+        </article>
+        <article class="card">
+          <img src="images/event-book-club.jpg" alt="A hand reaching for a book on a library shelf">
+          <p class="when">Sat, Jan 10 · 2:00 pm</p>
+          <h3>Evening book club: new arrivals</h3>
+          <p>We pick next season's reading list together. Newcomers welcome.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band alt">
+      <div class="split">
+        <div>
+          <h2>Staff picks</h2>
+          <ul class="picks">
+            <li><b>The Lantern Keeper</b> <span>M. Alder · Fiction</span></li>
+            <li><b>Rivers of the World</b> <span>J. Okafor · Nonfiction</span></li>
+            <li><b>Small Kitchen, Big Flavor</b> <span>R. Duarte · Cooking</span></li>
+            <li><b>Stars Over Maple Street</b> <span>L. Chen · Kids</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Your account</h2>
+          <p>Due dates, renewals and holds live behind a login. Sign in and the library knows which card is yours.</p>
+          <p><a class="btn" href="#/my-books">See my borrowed books</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="view-books" hidden>
+    <section class="band">
+      <h2>My borrowed books</h2>
+      <p id="greeting"></p>
+      <div id="loan-error" class="error" hidden></div>
+      <table id="loans-table">
+        <thead><tr><th>Title</th><th>Author</th><th>Due</th><th>Status</th></tr></thead>
+        <tbody id="loans"></tbody>
+      </table>
+
+      <details class="dev">
+        <summary>What Auth0 is doing here</summary>
+        <ul>
+          <li><b>Protected route:</b> this view only renders after <code>isAuthenticated()</code> is true; otherwise you are sent to Auth0 Universal Login and returned here.</li>
+          <li><b>Token-gated data:</b> loans come from <code>fetchLoans(token)</code>, a mock API that refuses requests without an access token from <code>getTokenSilently()</code>.</li>
+          <li><b>Data tied to the user:</b> loans are keyed to your Auth0 user ID (<code>sub</code>) below.</li>
+        </ul>
+        <pre id="claims"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Best City Public Library, a fictional library for an Auth0 demo.</p>
+    <p class="credits">Photos from <a href="https://unsplash.com">Unsplash</a>: Centre for Ageing Better, Max Muselmann, Josh Applegate, Patrick Robert Doyle, Guzel Maksutova.</p>
+  </footer>
+</body>
+</html>
