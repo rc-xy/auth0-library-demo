@@ -27,6 +27,8 @@ jobs:
           mkdir _site && cp -R index.html style.css app.js images _site/
           node -e 'const e=process.env; console.log("window.AUTH0_CONFIG = " + JSON.stringify({domain:e.AUTH0_DOMAIN||"", clientId:e.AUTH0_CLIENT_ID||"", audience:e.AUTH0_AUDIENCE||""}) + ";")' > _site/config.js
       - uses: actions/configure-pages@v6
+        with:
+          enablement: true   # turn Pages on for a fresh clone instead of failing
       - uses: actions/upload-pages-artifact@v5
       - id: deployment
         uses: actions/deploy-pages@v5
